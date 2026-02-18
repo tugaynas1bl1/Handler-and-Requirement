@@ -1,0 +1,6 @@
+@Handler_and_Requirement_for_TaskStatus_HostAddress = http://localhost:5268
+
+GET {{Handler_and_Requirement_for_TaskStatus_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

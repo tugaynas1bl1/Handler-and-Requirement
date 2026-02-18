@@ -1,0 +1,255 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Handler and Requirement for TaskStatus</name>
+    </assembly>
+    <members>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.ProjectsController.Create(Handler_and_Requirement_for_TaskStatus.DTOs.CreateProjectDto)">
+            <summary>
+             Creates a new project
+            </summary>
+            <param name="createProjectDto">They payload used to create project</param>
+            <returns>The created project wrapped ProjectResponseDto</returns>
+            <response code="201">The project was successfully created</response>
+            <response code="400">The request body is invalid</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.ProjectsController.GetById(System.Int32)">
+            <summary>
+            Retrives a project by its identificator
+            </summary>
+            <param name="id">The project identifier</param>
+            <returns>The project details</returns>
+            <response code="201">The project was found and returned</response>
+            <response code="400">The project with specified identificator not found</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.#ctor(Handler_and_Requirement_for_TaskStatus.Services.Interfaces.ITaskItemService,Handler_and_Requirement_for_TaskStatus.Services.Interfaces.IProjectService,Microsoft.AspNetCore.Authorization.IAuthorizationService)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController"/> class.
+            </summary>
+            <param name="taskItemService">Service for task item operations.</param>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.Create(Handler_and_Requirement_for_TaskStatus.DTOs.CreateTaskItemDto)">
+            <summary>
+            Creates a new task item.
+            </summary>
+            <param name="createTaskItem">The payload used to create the task item.</param>
+            <returns>The created task item wrapped in <see cref="T:Handler_and_Requirement_for_TaskStatus.DTOs.TaskItemResponseDto"/>.</returns>
+            <response code="201">The task item was successfully created.</response>
+            <response code="400">The request body is invalid.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.GetAll">
+            <summary>
+            Retrieves all task items.
+            </summary>
+            <returns>A list of all task items.</returns>
+            <response code="200">Returns the list of task items.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.GetById(System.Int32)">
+            <summary>
+            Retrieves a task item by its identifier.
+            </summary>
+            <param name="id">The task item identifier.</param>
+            <returns>The task item details.</returns>
+            <response code="200">The task item was found and returned.</response>
+            <response code="404">A task item with the specified identifier was not found.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.GetByProjectId(System.Int32)">
+            <summary>
+            Retrieves all task items for a specific project.
+            </summary>
+            <param name="projectId">The project identifier.</param>
+            <returns>A list of task items for the specified project.</returns>
+            <response code="200">Returns the list of task items for the project.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.Update(System.Int32,Handler_and_Requirement_for_TaskStatus.DTOs.UpdateTaskItemDto)">
+            <summary>
+            Updates an existing task item.
+            </summary>
+            <param name="id">The task item identifier.</param>
+            <param name="updateTaskItem">The payload used to update the task item.</param>
+            <returns>The updated task item details.</returns>
+            <response code="200">The task item was successfully updated.</response>
+            <response code="400">The request body is invalid.</response>
+            <response code="404">A task item with the specified identifier was not found.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.Delete(System.Int32)">
+            <summary>
+            Deletes a task item by its identifier.
+            </summary>
+            <param name="id">The task item identifier.</param>
+            <returns>No content if the task item was deleted.</returns>
+            <response code="200">The task item was successfully deleted.</response>
+            <response code="404">A task item with the specified identifier was not found.</response>
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Controllers.TaskItemsController.GetPaged(Handler_and_Requirement_for_TaskStatus.DTOs.TaskItemQueryParams)">
+            <summary>
+            Retrieves a paged, filtered, and sorted list of task items.
+            </summary>
+            <param name="queryParams">
+            Query parameters for pagination, filtering, searching, and sorting task items.
+            </param>
+            <returns>
+            A paged result containing task items that match the specified criteria, wrapped in <see cref="!:ApiResponse&lt;PagedResult&lt;TaskItemResponseDto&gt;&gt;"/>.
+            </returns>
+            <response code="200">Returns the paged list of task items.</response>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.AuthResponseDto.AccessToken">
+            <summary>
+            Access token
+            </summary>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.AuthResponseDto.AccessTokenExpiresAt">
+            <summary>
+            Access Token Expiration date
+            </summary>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.AuthResponseDto.RefreshToken">
+            <summary>
+            Refresh token
+            </summary>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.AuthResponseDto.RefreshTokenExpiresAt">
+            <summary>
+            Refresh Token Expiration date
+            </summary>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.AuthResponseDto.Email">
+            <summary>
+            User Email
+            </summary>
+            <example>john@doe.com</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.LoginRequestDto.Email">
+            <summary>
+            User Email
+            </summary>
+            <example>john@doe.com</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.LoginRequestDto.Password">
+            <summary>
+            Password
+            </summary>
+            <example>P@ssword123!</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.RegisterRequestDto.FirstName">
+            <summary>
+            User Name
+            </summary>
+            <example>John</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.RegisterRequestDto.LastName">
+            <summary>
+            User Lastname
+            </summary>
+            <example>Doe</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.RegisterRequestDto.Email">
+            <summary>
+            User Email
+            </summary>
+            <example>john@doe.com</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.RegisterRequestDto.Password">
+            <summary>
+            Password
+            </summary>
+            <example>P@ssword123!</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.Auth_DTOs.RegisterRequestDto.ConfirmedPassword">
+            <summary>
+            Confirmed Password
+            </summary>
+            <example>P@ssword123!</example>
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.DTOs.CreateProjectDto">
+            <summary>
+            DTO for create project
+            Use in POST requests
+            </summary>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.CreateProjectDto.Name">
+            <summary>
+             Project name
+            </summary>
+            <example>My new project</example>
+        </member>
+        <member name="P:Handler_and_Requirement_for_TaskStatus.DTOs.CreateProjectDto.Description">
+            <summary>
+             Project description
+            </summary>
+            <example>Description for my project</example>
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.InitalCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitalCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitalCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitalCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.AddPriorityToTaskItem">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddPriorityToTaskItem.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddPriorityToTaskItem.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddPriorityToTaskItem.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.ApplicationUser">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.ApplicationUser.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.ApplicationUser.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.ApplicationUser.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.AddRefreshToken">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddRefreshToken.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddRefreshToken.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.AddRefreshToken.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.MakeReplaceByJwtIdNull">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.MakeReplaceByJwtIdNull.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.MakeReplaceByJwtIdNull.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.MakeReplaceByJwtIdNull.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Handler_and_Requirement_for_TaskStatus.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Handler_and_Requirement_for_TaskStatus.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
